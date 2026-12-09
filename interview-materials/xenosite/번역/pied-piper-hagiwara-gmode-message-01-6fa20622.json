@@ -1,0 +1,90 @@
+{
+  "id": "pied-piper-hagiwara-gmode-message-01-6fa20622",
+  "interviewId": "pied-piper-hagiwara-gmode-message",
+  "page": 1,
+  "title": "파이드 파이퍼 복각에 부친 프로듀서의 메시지",
+  "blocks": [
+    {
+      "to": 1,
+      "kind": "credits",
+      "text": "하기와라 토모히로",
+      "from": 1
+    },
+    {
+      "to": 2,
+      "kind": "credits",
+      "text": "주식회사 모노리스 소프트 『제노사가』 프로듀서",
+      "from": 2
+    },
+    {
+      "to": 3,
+      "kind": "heading",
+      "text": "G-MODE 아카이브스 발매작",
+      "from": 3
+    },
+    {
+      "to": 4,
+      "kind": "paragraph",
+      "text": "『제노사가 파이드 파이퍼』",
+      "from": 4
+    },
+    {
+      "to": 5,
+      "kind": "paragraph",
+      "text": "『제노사가』의 프로듀서 하기와라입니다.",
+      "from": 5,
+      "speaker": "하기와라"
+    },
+    {
+      "to": 6,
+      "kind": "paragraph",
+      "text": "피처폰용으로 서비스했던 『제노사가 파이드 파이퍼』가 이번에 G-MODE 아카이브스에 등장합니다!",
+      "from": 6,
+      "speaker": "하기와라"
+    },
+    {
+      "to": 8,
+      "kind": "paragraph",
+      "text": "이 작품은 모노리스 소프트가 원작과 시나리오를 맡아 『제노사가』의 세계, 나아가 ‘제노’ 세계의 한 부분을 그려 낸 의욕작입니다. 당시에는 피처폰 앱으로 서비스했기 때문에 플레이 환경이 맞지 않아 접하지 못하신 분도 많으셨으리라 생각합니다.",
+      "from": 7,
+      "speaker": "하기와라"
+    },
+    {
+      "to": 9,
+      "kind": "paragraph",
+      "text": "이번 복각으로 더 많은 분께 이 이야기를 전할 수 있어 정말 기쁩니다.",
+      "from": 9,
+      "speaker": "하기와라"
+    },
+    {
+      "to": 10,
+      "kind": "paragraph",
+      "text": "이야기의 중심에 있는 사람은 『제노사가』 본편에도 나온 지기, 곧 얀 자우어입니다.",
+      "from": 10,
+      "speaker": "하기와라"
+    },
+    {
+      "to": 11,
+      "kind": "paragraph",
+      "text": "그의 과거와 갈등에는 『제노사가』와 ‘제노’ 세계 전체를 관통하는 주제가 짙게 드러납니다.",
+      "from": 11,
+      "speaker": "하기와라"
+    },
+    {
+      "to": 12,
+      "kind": "paragraph",
+      "text": "시리즈를 쭉 따라오신 분께는 세계의 깊이를 다시 발견하는 작품으로, 이제 ‘제노’를 접하시는 분께는 그 세계로 들어가는 입구로 즐겨 주시면 기쁘겠습니다.",
+      "from": 12,
+      "speaker": "하기와라"
+    },
+    {
+      "to": 13,
+      "kind": "paragraph",
+      "text": "이 기회에 다시 한번 ‘제노’의 세계를 즐겨 주세요!",
+      "from": 13,
+      "speaker": "하기와라"
+    }
+  ],
+  "notes": [],
+  "sourceSha256": "6fa2062269a79adbf1baedc1972f0527fa2ff6f44706d5db2c3f083530c1be57"
+}
