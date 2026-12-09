@@ -1,5 +1,5 @@
 import { playerText } from '../data/content.mjs';
-import type { Chapter } from '../data/missing-year';
+import type { Chapter } from '../data/missing-year.mjs';
 
 interface RuffleAPI {
   load(options: Record<string, unknown>): Promise<void>;

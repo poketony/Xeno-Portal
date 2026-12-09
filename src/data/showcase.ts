@@ -8,7 +8,6 @@ import piperIntro from '../../파이드파이퍼/xenopp-1.png';
 import piperStory from '../../파이드파이퍼/xenopp-2.png';
 import piperCharacters from '../../파이드파이퍼/xenopp-3.png';
 import piperBattle from '../../파이드파이퍼/xenopp-4.png';
-import freaksArtwork from '../../제노사가프릭스/XenosagaFreaksCast.webp';
 import missingYearArtwork from '../../미싱이어/my06020000.png';
 import sagaDsArtwork from '../../제노사가DS/XenosagaDS.jpg';
 import gearsStoryBanner from '../../제노기어스/story-banner.png';
@@ -33,6 +32,9 @@ const saga2Slides: ShowcaseImage[] = Object.entries(import.meta.glob<ImageMetada
 const saga3Slides: ShowcaseImage[] = Object.entries(import.meta.glob<ImageMetadata>('../../제노사가3/*.png', { eager: true, import: 'default' }))
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, image], index) => ({ src: image.src, alt: slideAltText.saga3.replace('{number}', String(index + 1)), width: image.width, height: image.height }));
+const freaksSlides: ShowcaseImage[] = Object.entries(import.meta.glob<ImageMetadata>('../../제노사가프릭스/*.png', { eager: true, import: 'default' }))
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, image], index) => ({ src: image.src, alt: slideAltText.freaks.replace('{number}', String(index + 1)), width: image.width, height: image.height }));
 const piperSlides: ShowcaseImage[] = [piperPromo, piperTitle, piperIntro, piperStory, piperCharacters, piperBattle]
   .map((image, index) => ({ src: image.src, alt: slideAltText.piper.replace('{number}', String(index + 1)), width: image.width, height: image.height }));
 
@@ -61,7 +63,7 @@ export const showcases = {
     slides: piperSlides,
   },
   'xenosaga-freaks': {
-    slides: [{ ...freaksArtwork, alt: workText['xenosaga-freaks'].title }],
+    slides: freaksSlides,
   },
   'missing-year': {
     slides: [{ ...missingYearArtwork, alt: workText['missing-year'].title }],

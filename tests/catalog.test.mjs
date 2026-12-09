@@ -4,7 +4,7 @@ import { filterCatalog } from '../src/lib/catalog.mjs';
 import { works, series, editions, xenosagaLineup } from '../src/data/catalog.ts';
 import { patches } from '../src/data/patches.ts';
 import { resources } from '../src/data/resources.ts';
-import { chapters } from '../src/data/missing-year.ts';
+import { chapters } from '../src/data/missing-year.mjs';
 
 const items = [
   { id: 'one', title: '첫 작품', search: '제노사가 에피소드 I ゼノサーガ Xenosaga I KOS-MOS', series: 'xenosaga', platforms: ['PlayStation 2'], kind: '본편', date: '2002-02-28' },

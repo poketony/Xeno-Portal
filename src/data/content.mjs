@@ -894,7 +894,7 @@ export const watchText = {
   "sound": "소리가 들리지 않으면 브라우저의 소리 재생 허용 여부와 음량을 확인하세요.",
   "statusEyebrow": "PLAYBACK STATUS",
   "statusTitle": "자료와 재생 상태",
-  "status": "Ruffle {version} 공식 웹 배포본을 사용합니다. 원본 SWF가 아직 제공되지 않아 문자·버튼·음성·장면 전환의 실제 호환성 검증은 남아 있습니다.",
+  "status": "SWF 재생에는 Ruffle {version}을 사용합니다.",
   "aboutWork": "작품 소개와 관련 자료 ↗",
   "noScript": "Flash 자료를 감상하려면 JavaScript를 켜 주세요."
 };
@@ -931,5 +931,6 @@ export const slideAltText = {
   "saga": "제노사가 에피소드 I 게임 화면 {number}",
   "saga2": "제노사가 에피소드 II 게임 화면 {number}",
   "saga3": "제노사가 에피소드 III 게임 화면 {number}",
+  "freaks": "제노사가 프릭스 이미지 {number}",
   "piper": "제노사가 파이드 파이퍼 제공 이미지 {number}"
 };

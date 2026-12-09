@@ -1,9 +1,9 @@
 ---
 import { watchText } from '../../data/content.mjs';
 import Layout from '../../layouts/Layout.astro';
-import { chapters, ruffleVersion } from '../../data/missing-year';
+import { availableChapters, ruffleVersion } from '../../data/missing-year.mjs';
 import { withBase, seriesUrl, workUrl, homeUrl } from '../../lib/paths';
-const ordered = [...chapters].sort((a,b) => a.order - b.order);
+const ordered = availableChapters().sort((a,b) => a.order - b.order);
 ---
 <Layout title={watchText.title} description={watchText.description} activeSeries="xenosaga">
   <div class="page-shell watch-shell">

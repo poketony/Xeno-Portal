@@ -5,7 +5,7 @@
 - 저장소: https://github.com/poketony/Xeno-Portal
 - 현재 작업 및 배포 브랜치: `main`
 - 실제 사이트: https://poketony.github.io/Xeno-Portal/index.html
-- **GitHub Actions 빌드·Pages 배포 완료.** 초기 빌드 `96a7817`의 설치·타입 검사·테스트·정적 빌드·배포 성공을 확인했습니다. 실제 한글패치와 미싱 이어 원본 SWF는 아직 등록되지 않았습니다.
+- **GitHub Actions로 빌드·Pages 배포.** 미싱 이어 한글판 6장은 감상 페이지에서 재생할 수 있습니다.
 - 제노기어스는 단일 작품 전용 화면이며, [제노블레이드 3 공식 홈페이지](https://www.nintendo.com/kr/switch/az3ha/)를 비롯한 한국닌텐도 작품 페이지의 큰 이미지와 간결한 소개 구성을 참고했습니다. 게임 상세는 짧은 소개문과 주요 특징, 패치·자료·판본 정보로 구성합니다. 제노사가는 PS2 에피소드 I·II·III를 크게, 본편 사이의 외전은 작은 카드로 배치합니다. 제노블레이드 배너·공통 메뉴는 [한국닌텐도 공식 시리즈 홈페이지](https://www.nintendo.com/kr/xenoblade/index.html)로 바로 연결합니다. 메인은 제공된 스케치의 사선 배너 구도를 유지하며, 제공된 세 게임 이미지를 배치합니다. 시리즈 화면의 “작품 둘러보기” 제목과 검색·필터는 표시하지 않습니다.
 
 ## 1. 프로젝트 구성
@@ -19,7 +19,7 @@ src/
     showcase.ts       배경 슬라이드·타이틀 로고·작품별 패치 바로가기
     patches.ts        패치 및 모든 배포 링크의 단일 원본
     resources.ts      관련 자료의 단일 원본
-    missing-year.ts   실제 감상 장·SWF·기준 폴더·화면비 설정
+    missing-year.mjs  실제 감상 장·SWF·기준 폴더·화면비 설정
   components/         정적 작품 목록과 검색·필터
   layouts/            공통 탐색·메타 정보
   pages/              메인·시리즈·작품·자료·감상·안내·404
@@ -28,6 +28,7 @@ src/
   styles/titles.css   제노기어스 전용 화면·제노사가 본편/외전 구성
 public/
   images/             제공된 로고·게임 이미지와 포털용 SVG 장식
+  media/missing-year/ 미싱 이어 한글판 SWF 6장
   vendor/ruffle/      빌드 때 공식 패키지 전체 복사 (Git 제외)
 scripts/              Ruffle 복사·빌드 결과 검증
 tests/                검색·정렬·데이터 연결 검증
@@ -148,11 +149,11 @@ pnpm build
 
 ## 6. 미싱 이어 SWF 등록
 
-**원본은 아직 제공되지 않았습니다. 장 수나 SWF 수를 추정해 가짜 장을 만들지 않았습니다.**
+한글판을 갱신할 때는 `XSMYKOR/build`의 `chapter01-ko.swf`부터 `chapter06-ko.swf`까지를 `public/media/missing-year/`에 같은 이름으로 덮어씁니다. 개발 서버에서는 새로고침하면 재생할 수 있습니다. 공개 사이트에는 변경된 SWF를 커밋하고 `main`에 푸시하면 반영됩니다. 감상 화면에는 파일이 있는 장만 표시됩니다.
 
 1. 원본 폴더 전체의 파일 목록을 먼저 확인하세요. 로더·메뉴·추가 SWF·XML·이미지·음성·폰트의 관계와 요청 경로를 조사합니다. 한 장이 여러 파일을 읽거나 하나의 로더가 여러 장을 담당할 수 있습니다.
 2. 재배포 가능한 실제 원본을 `public/media/missing-year/` 아래에 두되 **원래 파일명과 디렉터리 관계를 보존**합니다. 대소문자도 보존하세요. Windows에서는 동작해도 Linux/Pages에서는 경로 대소문자가 다르면 실패합니다.
-3. 실제 한 장부터 `src/data/missing-year.ts`에 등록합니다.
+3. 장 구성이 달라지면 `src/data/missing-year.mjs`를 수정합니다.
 
 ```ts
 // 등록 방법 예시이며 실제 장 제목·파일명·화면 크기가 아닙니다.
@@ -180,7 +181,7 @@ Ruffle 자체 파일은 `/Xeno-Portal/vendor/ruffle/`의 `publicPath`, 원본 �
 - `0.7.1`에 포함된 `ruffle.js.map`의 공식 소스 `public/config/default.js`, `internal/player/impl_v1.js`, `ruffle-player-element.js`에서 실제 API를 확인했습니다.
 - 사용 API: `newest().createPlayer()`, `player.ruffle().load()`, `suspend()`, `resume()`, `volume`. 플레이어 DOM 제거 시 `disconnectedCallback()`에서 내부 `destroy()`가 실행됩니다. 공개 API에 없는 `destroy()`를 직접 호출하지 않습니다.
 - [공식 JavaScript API](https://ruffle.rs/js-docs/master/), [자체 호스팅 안내](https://github.com/ruffle-rs/ruffle/wiki/Using-Ruffle#web), [공식 저장소](https://github.com/ruffle-rs/ruffle). master 문서는 바뀔 수 있으므로 버전을 올릴 때 해당 패키지의 API도 다시 확인하세요.
-- **실제 미싱 이어 한 장 재생 검증: 미실시 (원본 미제공).** 호환성·문자·음성·타이밍·화면비는 확인되지 않았습니다.
+- 한글판 SWF 6장의 로컬 브라우저 재생 시작과 장 전환을 확인했습니다. 전체 장면의 자막과 음성은 별도 확인이 필요합니다.
 
 ## 8. 출처·검증·남은 항목
 
@@ -191,9 +192,7 @@ Ruffle 자체 파일은 `/Xeno-Portal/vendor/ruffle/`의 `publicPath`, 원본 �
 남은 자료와 확인 사항:
 
 - 실제 패치 제작자·대상 판본·버전·배포일·용량·다운로드·미러·적용법·문제·해시.
-- 미싱 이어 원본 SWF와 모든 부속 파일, 실제 장 구성·원본 화면 크기·배포 허용 범위.
 - 작품별 공식 이미지와 사용 출처. 미확인 판본별 한국어 지원 정보.
 - 실제 기기에서의 미싱 이어 호환성·폰트·음성·전체 화면·외부 자원 CORS.
-- 실제 미싱 이어 원본을 등록한 뒤 GitHub Pages 환경에서 각 장을 재생하는 검증.
 
 실제 배포 여부는 로컬 빌드 성공과 구분해 기록하세요. 빌드 성공만으로 배포 성공을 보고하면 안 됩니다.
