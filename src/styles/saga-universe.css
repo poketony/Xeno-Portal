@@ -86,10 +86,26 @@ body:has(.saga-universe) .site-header { position: relative; z-index: 1; backgrou
 .saga-universe .saga-stage-main:hover, .saga-universe .saga-stage-main:focus-visible { transform: translateY(-5px) scale(1.01); filter: drop-shadow(0 0 16px color-mix(in srgb, var(--episode-light) 32%, transparent)) drop-shadow(0 14px 24px #0008); }
 .saga-universe .saga-stage-main:hover .saga-episode-cover img, .saga-universe .saga-stage-main:focus-visible .saga-episode-cover img { transform: scale(1.035); }
 .saga-universe .saga-stage-main:focus-visible { outline: 2px solid #c7dcff; outline-offset: 6px; }
-.saga-universe .saga-stage-side { position: relative; padding: 16px 0 0 23px; margin: 0; gap: 8px; }
-.saga-universe .saga-stage-side::before { content: ''; position: absolute; top: 0; left: 11px; width: 8px; height: 37px; border-left: 1px solid #94b1dd66; border-bottom: 1px solid #94b1dd66; }
-.saga-universe .saga-stage-side a { min-height: 40px; padding: 8px 12px; font-size: 12px; backdrop-filter: blur(8px); transition: border-color .2s, color .2s; }
-.saga-universe .saga-stage-side a:focus-visible { border-color: #a4adff; color: #a4adff; }
+.saga-universe .saga-stage-side { position: relative; padding: 18px 0 0 23px; margin: 0; gap: 10px; }
+.saga-universe .saga-stage-side::before { content: ''; position: absolute; top: 0; left: 11px; width: 8px; height: 47px; border-left: 1px solid #94b1dd99; border-bottom: 1px solid #94b1dd99; }
+.saga-universe .saga-stage-side a {
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 156px;
+  min-height: 58px;
+  padding: 11px 18px;
+  border-color: color-mix(in srgb, var(--episode-light) 52%, #788eae);
+  background: #101a2c linear-gradient(145deg, #253755, transparent);
+  color: #f0f5ff;
+  box-shadow: 0 4px 12px #02071366;
+  font-size: 16px;
+  font-weight: 700;
+  transition: border-color .2s, background-color .2s;
+}
+.saga-universe .saga-stage-side a::after { content: ''; flex: 0 0 auto; width: 6px; height: 6px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg); }
+.saga-universe .saga-stage-side a:hover,
+.saga-universe .saga-stage-side a:focus-visible { border-color: #c7dcff; background-color: #263c5d; color: #fff; }
+.saga-universe .saga-stage-side a:focus-visible { outline: 2px solid #c7dcff; outline-offset: 3px; }
 @keyframes saga-cosmic-drift { from { transform: scale(1); } to { transform: scale(1.055) translate(-.6%, -.3%); } }
 @keyframes saga-star-breathe { from { opacity: .45; } to { opacity: .9; } }
 @keyframes saga-arrive { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
@@ -128,8 +144,9 @@ body:has(.saga-universe) .site-header { position: relative; z-index: 1; backgrou
   .saga-universe .saga-stage-main strong { font-size: 15px; }
   .saga-universe .saga-stage-main small { font-size: 9px; }
   .saga-universe .saga-stage-subtitle { font-size: 11px; }
-  .saga-universe .saga-stage-side { padding-top: 12px; gap: 7px; }
-  .saga-universe .saga-stage-side a { min-height: 44px; padding: 8px 11px; }
+  .saga-universe .saga-stage-side { padding: 14px 0 0 16px; gap: 8px; }
+  .saga-universe .saga-stage-side::before { left: 7px; width: 6px; height: 40px; }
+  .saga-universe .saga-stage-side a { min-width: 130px; min-height: 52px; padding: 9px 13px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .saga-celestial::before, .saga-starlight, .saga-universe .stage-copy, .saga-universe .saga-stage-chapter { animation: none; }
